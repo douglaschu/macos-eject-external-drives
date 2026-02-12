@@ -6,10 +6,11 @@
 
 DISKUTIL="/usr/sbin/diskutil"
 OSASCRIPT="/usr/bin/osascript"
-LOGFILE="$HOME/Desktop/eject_external_drives_log.txt"
+LOGFILE="$HOME/Library/Logs/eject-external-drives.log"
 
 echo "===============================" >> "$LOGFILE"
-echo "$(date) - Script started" >> "$LOGFILE"
+echo "$(date) - Script started (triggered by: ${1:-unknown})" >> "$LOGFILE"
+echo "Working directory: $(pwd)" >> "$LOGFILE"
 
 # Detect all external physical disks
 EXTERNAL_DISKS=$($DISKUTIL list external | awk '/^\/dev\/disk/ {print $1}')
